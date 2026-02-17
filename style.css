@@ -50,3 +50,10 @@ header {
     margin-top: 10px;
     font-weight: bold;
 }
+
+#map {
+    height: 400px; /* 高度隨你定 */
+    width: 100%;
+    margin-bottom: 20px;
+    z-index: 1; /* 確保它在最底層，不會遮住 Search Bar */
+}
