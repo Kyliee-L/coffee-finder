@@ -69,3 +69,39 @@ function renderShops(shops) {
 
 // 4. 一開網頁就執行
 renderShops(coffeeShops);
+
+// 1. 捉住那個 Search Bar
+const searchInput = document.getElementById("search-input");
+
+// 2. 監聽「輸入」事件 (每次打字都會觸發)
+searchInput.addEventListener("input", (e) => {
+    
+    // A. 攞玩家打咗咩字 (轉做細楷，方便比較)
+    const searchTerm = e.target.value.toLowerCase();
+
+    // B. 過濾資料 (核心邏輯!) 🔥
+    const filteredShops = coffeeShops.filter(shop => {
+        // 檢查名字 OR 地點是否包含搜尋字眼
+        return shop.name.toLowerCase().includes(searchTerm) || 
+               shop.location.toLowerCase().includes(searchTerm);
+    });
+
+    // C. 重新 Render 畫面 (只顯示過濾後的結果)
+    renderShops(filteredShops);
+});
+
+// 1. 捉住個 Checkbox
+const wifiToggle = document.getElementById("wifi-toggle");
+
+// 2. 監聽「剔選」事件
+wifiToggle.addEventListener("change", () => {
+    
+    if (wifiToggle.checked) {
+        // 如果剔咗，只留 wifi 為 true 的店
+        const wifiShops = coffeeShops.filter(shop => shop.wifi === true);
+        renderShops(wifiShops);
+    } else {
+        // 如果無剔，顯示全部
+        renderShops(coffeeShops);
+    }
+});
